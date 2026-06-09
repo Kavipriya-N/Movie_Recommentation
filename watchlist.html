@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watchlist • Movie Reco</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__logo" aria-hidden="true">📌</div>
+      <div class="brand__text">
+        <div class="brand__title">Your Watchlist</div>
+        <div class="brand__subtitle">Saved Tamil movies</div>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <a class="pill" href="index.html" aria-label="Go to home">Home</a>
+      <a class="pill" href="about.html" aria-label="Go to about">About</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="grid__section grid__section--full">
+        <div class="section__head">
+          <h2>Saved</h2>
+          <div class="section__meta" id="wlMeta">Loading…</div>
+        </div>
+        <div class="cards" id="watchlistOnlyGrid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    const MOVIES_URL = './data/movies.json';
+    const LS = { watchlist: 'mr_watchlist_v1' };
+
+    const grid = document.getElementById('watchlistOnlyGrid');
+    const meta = document.getElementById('wlMeta');
+    const toast = document.getElementById('toast');
+
+    function safeJsonParse(v, fallback) {
+      try { return JSON.parse(v); } catch { return fallback; }
+    }
+
+    function loadWatchlist() {
+      return safeJsonParse(localStorage.getItem(LS.watchlist), []);
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '<')
+        .replaceAll('>', '>')
+        .replaceAll('"', '"')
+        .replaceAll("'", '&#039;');
+    }
+
+    function moviePoster(movie) {
+      if (movie.poster) return movie.poster;
+      return '';
+    }
+
+    function toastMsg(msg) {
+      toast.textContent = msg;
+      toast.classList.add('toast--show');
+      window.clearTimeout(toast._t);
+      toast._t = window.setTimeout(() => toast.classList.remove('toast--show'), 1400);
+    }
+
+    function renderCard(movie) {
+      const poster = moviePoster(movie);
+      return `
+        <article class="card" tabindex="0" aria-label="${esc(movie.title)}">
+          <div class="card__thumb">
+            <img class="poster" alt="${esc(movie.title)}" src="${poster}" loading="lazy" />
+          </div>
+          <div class="card__content">
+            <h3 class="card__title">${esc(movie.title)}</h3>
+            <div class="card__chips">
+              <span class="chip">${esc(movie.year)}</span>
+              <span class="chip">${esc(movie.genre)}</span>
+              <span class="chip chip--rating">⭐ Saved</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    async function boot() {
+      const wl = loadWatchlist();
+      meta.textContent = 'Loading…';
+      const res = await fetch(MOVIES_URL);
+      const movies = await res.json();
+      const saved = movies.filter(m => wl.includes(m.id));
+      if (!saved.length) meta.textContent = 'Watchlist is empty';
+      else meta.textContent = `Saved: ${saved.length}`;
+      grid.innerHTML = saved.map(renderCard).join('');
+    }
+
+    boot().catch(() => toastMsg('Failed to load watchlist'));
+  </script>
+</body>
+</html>
+

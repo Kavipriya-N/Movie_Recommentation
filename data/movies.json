@@ -1,0 +1,51 @@
+[
+  {
+    "id": 101,
+    "title": "Baahubali: The Beginning",
+    "year": 2015,
+    "genre": "Epic",
+    "duration": "2h 40m",
+    "overview": "A young man discovers his identity and the truth about his family background."
+  },
+  {
+    "id": 102,
+    "title": "Kabali",
+    "year": 2016,
+    "genre": "Action",
+    "duration": "2h 26m",
+    "overview": "A gangster returns to claim respect and retribution."
+  },
+  {
+    "id": 103,
+    "title": "Vikram",
+    "year": 2022,
+    "genre": "Thriller",
+    "duration": "2h 55m",
+    "overview": "A special investigator hunts a hidden threat and uncovers a deep conspiracy."
+  },
+  {
+    "id": 104,
+    "title": "Master",
+    "year": 2021,
+    "genre": "Drama",
+    "duration": "2h 38m",
+    "overview": "A clash of ideologies unfolds in a world where crime and education collide."
+  },
+  {
+    "id": 105,
+    "title": "Jigarthanda",
+    "year": 2014,
+    "genre": "Comedy-Drama",
+    "duration": "2h 32m",
+    "overview": "A filmmaker attempts to make a movie with an unexpected and intense subject."
+  },
+  {
+    "id": 106,
+    "title": "96",
+    "year": 2018,
+    "genre": "Romance",
+    "duration": "2h 48m",
+    "overview": "Two childhood friends reconnect after years and revisit old memories."
+  }
+]
+

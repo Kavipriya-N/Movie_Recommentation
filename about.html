@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About • Movie Reco</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__logo" aria-hidden="true">🎬</div>
+      <div class="brand__text">
+        <div class="brand__title">Movie Reco</div>
+        <div class="brand__subtitle">Tamil Cinema • Search • Watchlist</div>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <a class="pill" href="index.html" aria-label="Go to home">Home</a>
+      <a class="pill" href="watchlist.html" aria-label="Go to watchlist">Watchlist</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="about">
+      <h1 class="about__title">Built for smooth movie discovery</h1>
+      <p class="about__p">
+        Search Tamil movies, explore trending picks, save to your watchlist, and give ratings with a
+        clean modal UI.
+      </p>
+
+      <div class="about__grid">
+        <div class="about__card">
+          <div class="about__icon" aria-hidden="true">🔎</div>
+          <h3>Search</h3>
+          <p>Instant filtering from a local Tamil movie dataset.</p>
+        </div>
+        <div class="about__card">
+          <div class="about__icon" aria-hidden="true">🔥</div>
+          <h3>Trending</h3>
+          <p>Trending list based on a simple score (popularity + your ratings).</p>
+        </div>
+        <div class="about__card">
+          <div class="about__icon" aria-hidden="true">⭐</div>
+          <h3>Ratings</h3>
+          <p>Rate movies in the modal and keep them saved.</p>
+        </div>
+        <div class="about__card">
+          <div class="about__icon" aria-hidden="true">📌</div>
+          <h3>Watchlist</h3>
+          <p>Add/remove movies. Persisted using localStorage.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        Tip: Open <b>index.html</b> to use the full interactive app.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+

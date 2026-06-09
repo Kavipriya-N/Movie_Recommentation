@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Movie Recommendation App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand__logo" aria-hidden="true">🎬</div>
+      <div class="brand__text">
+        <div class="brand__title">Movie Reco</div>
+        <div class="brand__subtitle">Search • Trending • Watchlist • Ratings</div>
+      </div>
+    </div>
+
+    <div class="topbar__actions">
+      <button class="pill" id="btnWatchlist" type="button" aria-label="Open watchlist">
+        Watchlist <span class="badge" id="watchlistCount">0</span>
+      </button>
+      <button class="pill" id="btnRated" type="button" aria-label="Open rated">
+        Rated <span class="badge" id="ratedCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero__left">
+        <h1 class="hero__title">Find your next favorite Tamil movie</h1>
+        <p class="hero__desc">Fast search, trending picks, persistent watchlist, and ratings—smooth modal + skeleton included.</p>
+      </div>
+
+      <form class="search" id="searchForm" autocomplete="off">
+        <input
+          id="searchInput"
+          name="q"
+          type="search"
+          placeholder="Search Tamil movies (e.g., Kabali)"
+          aria-label="Search movies"
+        />
+        <button class="search__btn" type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="grid">
+      <div class="grid__section">
+        <div class="section__head">
+          <h2>Tamil Trending</h2>
+          <div class="section__meta">Based on popularity & your ratings</div>
+        </div>
+        <div class="cards" id="trendingGrid" aria-live="polite"></div>
+      </div>
+
+      <div class="grid__section">
+        <div class="section__head">
+          <h2>Search Results</h2>
+          <div class="section__meta" id="resultsMeta">Type to search</div>
+        </div>
+        <div class="cards" id="resultsGrid" aria-live="polite"></div>
+      </div>
+
+      <div class="grid__section grid__section--full">
+        <div class="section__head">
+          <h2>Featured Watchlist</h2>
+          <div class="section__meta">Your saved movies</div>
+        </div>
+        <div class="cards" id="watchlistGrid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__header">
+        <div>
+          <div class="modal__kicker">Movie Details</div>
+          <h3 class="modal__title" id="modalTitle">Title</h3>
+        </div>
+        <button class="iconBtn" type="button" data-close="true" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <div class="modal__posterWrap">
+          <img class="modal__poster" id="modalPoster" alt="Movie poster" />
+        </div>
+
+        <div class="modal__info">
+          <div class="metaRow">
+            <span class="chip" id="modalYear"></span>
+            <span class="chip" id="modalGenre"></span>
+            <span class="chip" id="modalDuration"></span>
+          </div>
+
+          <p class="modal__overview" id="modalOverview"></p>
+
+          <div class="ratingBlock">
+            <div class="ratingBlock__top">
+              <div class="ratingBlock__title">Your Rating</div>
+              <div class="ratingBlock__value" id="modalYourRating">—</div>
+            </div>
+
+            <div class="stars" id="stars" aria-label="Rate this movie" role="radiogroup"></div>
+            <div class="ratingHint">Click a star to save rating.</div>
+          </div>
+
+          <div class="modal__actions">
+            <button class="primary" type="button" id="modalWatchlistBtn">Add to Watchlist</button>
+            <button class="ghost" type="button" id="modalCloseBtn" data-close="true">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skeleton Loader Overlay -->
+  <div class="skeletonOverlay" id="skeletonOverlay" aria-hidden="true">
+    <div class="skeleton">
+      <div class="skeleton__bar"></div>
+      <div class="skeleton__cards">
+        <div class="skCard skCard--lg"></div>
+        <div class="skCard"></div>
+        <div class="skCard"></div>
+        <div class="skCard"></div>
+        <div class="skCard"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
+
